@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>THE ARCHIVE OF ABSOLUTION</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="glitch-grain">
+    <div class="vignette"></div>
+    <div class="scanner-line"></div>
+
+    <main class="terminal-container">
+        <header>
+            <h1 class="flicker-slow">COURT IS IN SESSION</h1>
+            <p class="status-text" id="status">WAITING FOR TRANSGRESSION...</p>
+        </header>
+
+        <section class="input-area">
+            <textarea 
+                id="confession" 
+                placeholder="TYPE YOUR SINS HERE..." 
+                spellcheck="false"
+            ></textarea>
+            
+            <div class="action-wrap">
+                <button id="submit-btn" class="hidden">SUBMIT TO JUDGMENT</button>
+            </div>
+        </section>
+
+        <section id="verdict-screen" class="verdict-screen hidden">
+            <div class="verdict-border"></div>
+            <div class="verdict-content">
+                <h2 id="verdict-header">VERDICT</h2>
+                <p id="verdict-text"></p>
+                <button id="reset-btn">RETURN TO SHADOWS</button>
+            </div>
+        </section>
+    </main>
+
+    <audio id="key-sound" src="https://assets.mixkit.co/active_storage/sfx/2568/2568-preview.mp3" preload="auto"></audio>
+    <audio id="gavel-sound" src="https://assets.mixkit.co/active_storage/sfx/1087/1087-preview.mp3" preload="auto"></audio>
+
+    <script src="script.js"></script>
+</body>
+</html>

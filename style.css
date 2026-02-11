@@ -1,0 +1,182 @@
+:root {
+    --bg: #050505;
+    --text: #d1d1d1;
+    --accent: #ff0000;
+    --dim: #333;
+    --font-main: 'Courier New', Courier, monospace;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    cursor: crosshair;
+}
+
+body {
+    background-color: var(--bg);
+    color: var(--text);
+    font-family: var(--font-main);
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Background Effects */
+.glitch-grain {
+    background-image: url("https://www.transparenttextures.com/patterns/asfalt-dark.png");
+}
+
+.vignette {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle, transparent 40%, black 100%);
+    pointer-events: none;
+    z-index: 10;
+}
+
+.scanner-line {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: rgba(255, 0, 0, 0.05);
+    z-index: 11;
+    animation: scan 4s linear infinite;
+}
+
+/* Typography & Layout */
+.terminal-container {
+    width: 90%;
+    max-width: 800px;
+    z-index: 5;
+    text-align: center;
+}
+
+h1 {
+    font-size: 3.5rem;
+    letter-spacing: -2px;
+    margin-bottom: 0.5rem;
+    color: var(--text);
+    text-transform: uppercase;
+}
+
+.status-text {
+    font-size: 0.8rem;
+    letter-spacing: 4px;
+    color: var(--dim);
+    margin-bottom: 3rem;
+    transition: color 0.3s ease;
+}
+
+/* Input Styles */
+textarea {
+    width: 100%;
+    height: 200px;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: var(--text);
+    font-size: 1.5rem;
+    text-align: center;
+    resize: none;
+    font-family: inherit;
+    transition: all 0.5s ease;
+}
+
+textarea::placeholder {
+    color: #1a1a1a;
+}
+
+/* Buttons */
+.action-wrap {
+    height: 100px;
+    margin-top: 2rem;
+}
+
+button {
+    background: transparent;
+    border: 1px solid var(--dim);
+    color: var(--dim);
+    padding: 1rem 2rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    transition: all 0.2s ease;
+}
+
+button:hover {
+    border-color: var(--text);
+    color: var(--text);
+    animation: shake 0.1s infinite;
+}
+
+.hidden {
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(20px);
+}
+
+/* Verdict Screen Overlay */
+.verdict-screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: #000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 100;
+    padding: 2rem;
+}
+
+.verdict-content {
+    max-width: 600px;
+    animation: slam 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+#verdict-header {
+    font-size: 1rem;
+    color: var(--accent);
+    margin-bottom: 1rem;
+}
+
+#verdict-text {
+    font-size: 2.5rem;
+    font-weight: bold;
+    line-height: 1.1;
+    margin-bottom: 3rem;
+}
+
+/* Animations */
+@keyframes scan {
+    0% { top: 0; }
+    100% { top: 100%; }
+}
+
+@keyframes shake {
+    0% { transform: translate(1px, 1px) rotate(0deg); }
+    50% { transform: translate(-1px, -1px) rotate(-0.5deg); }
+    100% { transform: translate(1px, 1px) rotate(0.5deg); }
+}
+
+@keyframes slam {
+    0% { transform: scale(3); opacity: 0; filter: blur(10px); }
+    100% { transform: scale(1); opacity: 1; filter: blur(0); }
+}
+
+.flicker-slow {
+    animation: flicker 5s infinite;
+}
+
+@keyframes flicker {
+    0%, 18%, 22%, 25%, 53%, 57%, 100% { opacity: 1; }
+    20%, 24%, 55% { opacity: 0.3; }
+}
